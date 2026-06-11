@@ -19,5 +19,12 @@ public class PipeController : MonoBehaviour
         // Menggerakkan pipa ke arah kiri (Vector2.left) berdasarkan kecepatan (pipeSpeed)
         // Time.deltaTime digunakan agar kecepatan gerak pipa stabil dan sama di semua PC/HP
         transform.Translate(Vector2.left * pipeSpeed * Time.deltaTime);
+
+        // Jika tiang sudah melewati batas kiri layar, hapus objek dari game
+        // Angka -20f bisa disesuaikan dengan ukuran layar/kamera project kamu
+        if (transform.position.x < -3.9f)
+        {
+            Destroy(gameObject);
+        }
     }
 }
